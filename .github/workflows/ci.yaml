@@ -72,7 +72,13 @@ jobs:
           restore-keys: ${{ runner.os }}-composer-${{ matrix.php-versions }}-${{ matrix.prefer }}-
 
       - name: Install dependencies
-        run: composer install --prefer-${{ matrix.prefer }} --no-progress
+        run: composer install --prefer-${{ matrix.prefer }} --no-progress --audit
+
+      - name: Update dependencies to lowest
+        if: ${{ matrix.prefer == 'lowest' }}
+        run: composer update --no-progress --prefer-stable
+        env:
+          COMPOSER_PREFER_LOWEST: 1
 
       - name: Run PHP CS Fixer
         run: composer lint
@@ -81,9 +87,6 @@ jobs:
         run: composer test:coverage
         env:
           DB_PORT: ${{ job.services.mysql.ports['3306'] }}
-
-      - name: Run audit
-        run: composer audit
 
       - name: Run composer validate
         run: composer validate --strict --with-dependencies
