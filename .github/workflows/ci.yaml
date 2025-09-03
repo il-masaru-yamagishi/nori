@@ -1,0 +1,89 @@
+name: "Continuous Integration"
+
+on:
+  push:
+
+concurrency:
+  group: ci-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    strategy:
+      matrix:
+        mysql-versions:
+          - "5.7"
+          - "8.0"
+          - "8.4"
+        php-versions:
+          - "8.1"
+          - "8.2"
+          - "8.3"
+          - "8.4"
+          #- "8.5"
+        prefer:
+          - lowest
+          - highest
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      #pull_request: write # for PR comments
+
+    env:
+      DB_DATABASE: nori
+      DB_USERNAME: nori
+      DB_PASSWORD: nori
+
+    services:
+      mysql:
+        image: mysql:${{ matrix.mysql-versions }}
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: nori
+          MYSQL_USER: nori
+          MYSQL_PASSWORD: nori
+        ports:
+          - 3306/tcp
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@ec406be512d7077f68eed36e63f4d91bc006edc4 # v2.35.4
+        with:
+          php-version: ${{ matrix.php-versions }}
+          extensions: mysqli, pdo_mysql, xsl, opcache, zip
+          tools: composer
+          coverage: xdebug
+          ini-values: opcache.enable_cli=1
+
+      - name: Get composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+
+      - name: Cache dependencies
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ matrix.php-versions }}-${{ matrix.prefer }}-${{ hashFiles('**/composer.json') }}
+          restore-keys: ${{ runner.os }}-composer-${{ matrix.php-versions }}-${{ matrix.prefer }}-
+
+      - name: Install dependencies
+        run: composer install --prefer-${{ matrix.prefer }} --no-progress
+
+      - name: Run PHP CS Fixer
+        run: composer lint
+
+      - name: Run PHPUnit
+        run: composer test:coverage
+        env:
+          DB_PORT: ${{ job.services.mysql.ports['3306'] }}
+
+      - name: Run audit
+        run: composer audit
+
+      - name: Run composer validate
+        run: composer validate --strict --with-dependencies

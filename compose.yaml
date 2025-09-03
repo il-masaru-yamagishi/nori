@@ -1,0 +1,233 @@
+services:
+  php81:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PHP_VERSION: 8.1
+    volumes:
+      - type: bind
+        source: ${LOCAL_WORKSPACE_FOLDER:-./}
+        target: /workspace
+        consistency: cached
+    networks:
+      - default
+    depends_on:
+      - adminer
+      - mysql57
+      - mysql80
+      - mysql84
+      - mariadb10
+      - mariadb11
+      - mariadb12
+      - redis
+
+  php82:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PHP_VERSION: 8.2
+    volumes:
+      - type: bind
+        source: ${LOCAL_WORKSPACE_FOLDER:-./}
+        target: /workspace
+        consistency: cached
+    networks:
+      - default
+    depends_on:
+      - adminer
+      - mysql57
+      - mysql80
+      - mysql84
+      - mariadb10
+      - mariadb11
+      - mariadb12
+      - redis
+
+  php83:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PHP_VERSION: 8.3
+    volumes:
+      - type: bind
+        source: ${LOCAL_WORKSPACE_FOLDER:-./}
+        target: /workspace
+        consistency: cached
+    networks:
+      - default
+    depends_on:
+      - adminer
+      - mysql57
+      - mysql80
+      - mysql84
+      - mariadb10
+      - mariadb11
+      - mariadb12
+      - redis
+
+  php84:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PHP_VERSION: 8.4
+    volumes:
+      - type: bind
+        source: ${LOCAL_WORKSPACE_FOLDER:-./}
+        target: /workspace
+        consistency: cached
+    networks:
+      - default
+    depends_on:
+      - adminer
+      - mysql57
+      - mysql80
+      - mysql84
+      - mariadb10
+      - mariadb11
+      - mariadb12
+      - redis
+
+  adminer:
+    image: mirror.gcr.io/adminer:5
+    ports:
+      - "8080:8080"
+    networks:
+      - default
+
+  mysql57:
+    image: mirror.gcr.io/mysql:5.7
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      start_period: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: nori57
+      MYSQL_USER: nori57
+      MYSQL_PASSWORD: nori57
+    volumes:
+      - type: volume
+        source: mysql57-volume
+        target: /var/lib/mysql
+    networks:
+      - default
+
+  mysql80:
+    image: mirror.gcr.io/mysql:8.0
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      start_period: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: nori80
+      MYSQL_USER: nori80
+      MYSQL_PASSWORD: nori80
+    volumes:
+      - type: volume
+        source: mysql80-volume
+        target: /var/lib/mysql
+    networks:
+      - default
+
+  mysql84:
+    image: mirror.gcr.io/mysql:8.4
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      start_period: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: nori84
+      MYSQL_USER: nori84
+      MYSQL_PASSWORD: nori84
+    volumes:
+      - type: volume
+        source: mysql84-volume
+        target: /var/lib/mysql
+    networks:
+      - default
+
+  mariadb10:
+    image: mirror.gcr.io/mariadb:10
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: mariadb10
+      MARIADB_USER: mariadb10
+      MARIADB_PASSWORD: mariadb10
+    volumes:
+      - type: volume
+        source: mariadb10-volume
+        target: /var/lib/mysql
+    networks:
+      - default
+
+  mariadb11:
+    image: mirror.gcr.io/mariadb:11
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: mariadb11
+      MARIADB_USER: mariadb11
+      MARIADB_PASSWORD: mariadb11
+    volumes:
+      - type: volume
+        source: mariadb11-volume
+        target: /var/lib/mysql
+    networks:
+      - default
+
+  mariadb12:
+    image: mirror.gcr.io/mariadb:12
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: mariadb12
+      MARIADB_USER: mariadb12
+      MARIADB_PASSWORD: mariadb12
+    volumes:
+      - type: volume
+        source: mariadb12-volume
+        target: /var/lib/mysql
+    networks:
+      - default
+
+  redis:
+    image: mirror.gcr.io/valkey/valkey:8
+
+volumes:
+  mysql57-volume: {}
+  mysql80-volume: {}
+  mysql84-volume: {}
+  mariadb10-volume: {}
+  mariadb11-volume: {}
+  mariadb12-volume: {}
+
+networks:
+  default: {}

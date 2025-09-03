@@ -1,0 +1,48 @@
+{
+    "name": "Nori",
+    "dockerComposeFile": [
+        "../compose.yaml",
+        "./compose.override.yaml"
+    ],
+    "service": "php81",
+    "runServices": [
+        "php82",
+        "php83",
+        "php84"
+    ],
+    "containerUser": "phpuser",
+    "remoteUser": "phpuser",
+    "init": true,
+    "postAttachCommand": "composer install",
+    "shutdownAction": "stopCompose",
+    "workspaceFolder": "/workspace",
+    "remoteEnv": {
+        "LOCAL_WORKSPACE_FOLDER": "${localWorkspaceFolder:/workspace}"
+    },
+    "features": {
+        "ghcr.io/devcontainers/features/common-utils:2": {
+            "configureZshAsDefaultShell": true,
+            "upgradePackages": true,
+            "username": "${localEnv:USERNAME:phpuser}",
+            "userUid": "${localEnv:USER_UID:1000}",
+            "userGid": "${localEnv:USER_GID:1000}"
+        },
+        "ghcr.io/devcontainers/features/github-cli:1": {
+            "version": "latest"
+        }
+    },
+    "customizations": {
+      "vscode": {
+        "extensions": [
+            "bmewburn.vscode-intelephense-client",
+            "EditorConfig.EditorConfig",
+            "GitHub.copilot-chat",
+            "GitHub.copilot",
+            "GitHub.vscode-pull-request-github",
+            "junstyle.php-cs-fixer",
+            "SanderRonde.phpstan-vscode",
+            "xdebug.php-debug"
+        ]
+      }
+    }
+}
