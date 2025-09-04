@@ -138,8 +138,8 @@ jobs:
         run: composer lint
 
       - name: Run PHPUnit 10
-        if: ${{ matrix.php-versions == '8.1' }}
-        run: composer test -- --configuration=phpunit10.xml
+        if: ${{ matrix.php-versions == '8.1' or matrix.prefer == 'lowest' }}
+        run: composer test -- --configuration=phpunit10.xml --coverage-text
         env:
           XDEBUG_MODE: coverage
           MYSQL57_DB_PORT: ${{ job.services.mysql57.ports['3306'] }}
@@ -150,8 +150,8 @@ jobs:
           MARIADB12_DB_PORT: ${{ job.services.mariadb12.ports['3306'] }}
 
       - name: Run PHPUnit 11
-        if: ${{ matrix.php-versions == '8.2' }}
-        run: composer test -- --configuration=phpunit11.xml
+        if: ${{ matrix.php-versions == '8.2' and matrix.prefer == 'highest' }}
+        run: composer test -- --configuration=phpunit11.xml --coverage-text
         env:
           XDEBUG_MODE: coverage
           MYSQL57_DB_PORT: ${{ job.services.mysql57.ports['3306'] }}
@@ -162,8 +162,8 @@ jobs:
           MARIADB12_DB_PORT: ${{ job.services.mariadb12.ports['3306'] }}
 
       - name: Run PHPUnit 12
-        if: ${{ matrix.php-versions >= '8.3' }}
-        run: composer test -- --configuration=phpunit12.xml
+        if: ${{ matrix.php-versions >= '8.3' and matrix.prefer == 'highest' }}
+        run: composer test -- --configuration=phpunit12.xml --coverage-text
         env:
           XDEBUG_MODE: coverage
           MYSQL57_DB_PORT: ${{ job.services.mysql57.ports['3306'] }}
