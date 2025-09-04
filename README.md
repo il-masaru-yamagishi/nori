@@ -1,5 +1,7 @@
 # Nori - conv wrapper for multiple databases
 
+![Packagist Version](https://img.shields.io/packagist/v/il-masaru-yamagishi/nori) ![Packagist Downloads](https://img.shields.io/packagist/dm/il-masaru-yamagishi/nori) ![GitHub License](https://img.shields.io/github/license/il-masaru-yamagishi/nori) ![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/il-masaru-yamagishi/nori/continuous-integration.yaml)
+
 [howyi/conv](https://github.com/howyi/conv/) wrapper, it supports laravel 10+
 and multiple databases.
 

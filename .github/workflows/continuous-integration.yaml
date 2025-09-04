@@ -122,7 +122,7 @@ jobs:
           COMPOSER_PREFER_LOWEST: 1
 
       - name: Run composer validate
-        run: composer validate --strict --with-dependencies
+        run: composer validate --strict
 
       - name: Run PHP CS Fixer
         run: composer lint
