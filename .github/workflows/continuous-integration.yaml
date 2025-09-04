@@ -7,6 +7,16 @@ concurrency:
   group: ci-${{ github.head_ref || github.run_id }}
   cancel-in-progress: true
 
+env:
+  MYSQL57_DB_HOST: 127.0.0.1
+  MYSQL80_DB_HOST: 127.0.0.1
+  MYSQL84_DB_HOST: 127.0.0.1
+  MARIADB10_DB_HOST: 127.0.0.1
+  MARIADB11_DB_HOST: 127.0.0.1
+  MARIADB12_DB_HOST: 127.0.0.1
+  DB_USERNAME: root
+  DB_PASSWORD: root
+
 jobs:
   ci:
     strategy:
@@ -127,20 +137,38 @@ jobs:
       - name: Run PHP CS Fixer
         run: composer lint
 
-      - name: Run PHPUnit
-        run: composer test:coverage
+      - name: Run PHPUnit 10
+        if: ${{ matrix.php-versions == '8.1' }}
+        run: composer test -- --configuration=phpunit10.xml
         env:
-          MYSQL57_DB_HOST: 127.0.0.1
-          MYSQL80_DB_HOST: 127.0.0.1
-          MYSQL84_DB_HOST: 127.0.0.1
-          MARIADB10_DB_HOST: 127.0.0.1
-          MARIADB11_DB_HOST: 127.0.0.1
-          MARIADB12_DB_HOST: 127.0.0.1
+          XDEBUG_MODE: coverage
           MYSQL57_DB_PORT: ${{ job.services.mysql57.ports['3306'] }}
           MYSQL80_DB_PORT: ${{ job.services.mysql80.ports['3306'] }}
           MYSQL84_DB_PORT: ${{ job.services.mysql84.ports['3306'] }}
           MARIADB10_DB_PORT: ${{ job.services.mariadb10.ports['3306'] }}
           MARIADB11_DB_PORT: ${{ job.services.mariadb11.ports['3306'] }}
           MARIADB12_DB_PORT: ${{ job.services.mariadb12.ports['3306'] }}
-          DB_USERNAME: root
-          DB_PASSWORD: root
+
+      - name: Run PHPUnit 11
+        if: ${{ matrix.php-versions == '8.2' }}
+        run: composer test -- --configuration=phpunit11.xml
+        env:
+          XDEBUG_MODE: coverage
+          MYSQL57_DB_PORT: ${{ job.services.mysql57.ports['3306'] }}
+          MYSQL80_DB_PORT: ${{ job.services.mysql80.ports['3306'] }}
+          MYSQL84_DB_PORT: ${{ job.services.mysql84.ports['3306'] }}
+          MARIADB10_DB_PORT: ${{ job.services.mariadb10.ports['3306'] }}
+          MARIADB11_DB_PORT: ${{ job.services.mariadb11.ports['3306'] }}
+          MARIADB12_DB_PORT: ${{ job.services.mariadb12.ports['3306'] }}
+
+      - name: Run PHPUnit 12
+        if: ${{ matrix.php-versions >= '8.3' }}
+        run: composer test -- --configuration=phpunit12.xml
+        env:
+          XDEBUG_MODE: coverage
+          MYSQL57_DB_PORT: ${{ job.services.mysql57.ports['3306'] }}
+          MYSQL80_DB_PORT: ${{ job.services.mysql80.ports['3306'] }}
+          MYSQL84_DB_PORT: ${{ job.services.mysql84.ports['3306'] }}
+          MARIADB10_DB_PORT: ${{ job.services.mariadb10.ports['3306'] }}
+          MARIADB11_DB_PORT: ${{ job.services.mariadb11.ports['3306'] }}
+          MARIADB12_DB_PORT: ${{ job.services.mariadb12.ports['3306'] }}
