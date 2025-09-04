@@ -8,8 +8,9 @@ and multiple databases.
 - PHP 8.1, 8.2, 8.3, 8.4
 - Laravel 10, 11, 12
 - MySQL 5.7, 8.0, 8.4
+- MariaDB 10, 11, 12
 
-**WARNING: This library only supports MySQL, other databases are not tested.**
+**WARNING: This library only supports MySQL/MariaDB. Other MySQL-compatible(like TiDB, Google Cloud SQL, ...) databases are not tested.**
 
 ## Development
 
