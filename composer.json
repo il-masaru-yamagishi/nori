@@ -1,6 +1,5 @@
 {
     "name": "il-masaru-yamagishi/nori",
-    "version": "1.0.0",
     "description": "howyi/conv wrapper supports multiple databases",
     "type": "library",
     "license": "Apache-2.0",
