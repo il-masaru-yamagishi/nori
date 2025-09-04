@@ -62,7 +62,7 @@ abstract class TestCase extends BaseTestCase
             $config->set('database.connections', [
                 'mysql57' => [
                     'driver' => 'mysql',
-                    'host' => 'mysql57',
+                    'host' => env('MYSQL57_DB_HOST', 'mysql57'),
                     'port' => env('MYSQL57_DB_PORT', '3306'),
                     'database' => 'nori57',
                     'username' => env('DB_USERNAME', 'root'),
@@ -77,7 +77,7 @@ abstract class TestCase extends BaseTestCase
                 ],
                 'mysql80' => [
                     'driver' => 'mysql',
-                    'host' => 'mysql80',
+                    'host' => env('MYSQL80_DB_HOST', 'mysql80'),
                     'port' => env('MYSQL80_DB_PORT', '3306'),
                     'database' => 'nori80',
                     'username' => env('DB_USERNAME', 'root'),
@@ -92,7 +92,7 @@ abstract class TestCase extends BaseTestCase
                 ],
                 'mysql84' => [
                     'driver' => 'mysql',
-                    'host' => 'mysql84',
+                    'host' => env('MYSQL84_DB_HOST', 'mysql84'),
                     'port' => env('MYSQL84_DB_PORT', '3306'),
                     'database' => 'nori84',
                     'username' => env('DB_USERNAME', 'root'),
@@ -107,7 +107,7 @@ abstract class TestCase extends BaseTestCase
                 ],
                 'mariadb10' => [
                     'driver' => 'mysql',
-                    'host' => 'mariadb10',
+                    'host' => env('MARIADB10_DB_HOST', 'mariadb10'),
                     'port' => env('MARIADB10_DB_PORT', '3306'),
                     'database' => 'mariadb10',
                     'username' => env('DB_USERNAME', 'root'),
@@ -122,7 +122,7 @@ abstract class TestCase extends BaseTestCase
                 ],
                 'mariadb11' => [
                     'driver' => 'mysql',
-                    'host' => 'mariadb11',
+                    'host' => env('MARIADB11_DB_HOST', 'mariadb11'),
                     'port' => env('MARIADB11_DB_PORT', '3306'),
                     'database' => 'mariadb11',
                     'username' => env('DB_USERNAME', 'root'),
@@ -137,7 +137,7 @@ abstract class TestCase extends BaseTestCase
                 ],
                 'mariadb12' => [
                     'driver' => 'mysql',
-                    'host' => 'mariadb12',
+                    'host' => env('MARIADB12_DB_HOST', 'mariadb12'),
                     'port' => env('MARIADB12_DB_PORT', '3306'),
                     'database' => 'mariadb12',
                     'username' => env('DB_USERNAME', 'root'),

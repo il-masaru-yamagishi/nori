@@ -130,6 +130,12 @@ jobs:
       - name: Run PHPUnit
         run: composer test:coverage
         env:
+          MYSQL57_DB_HOST: localhost
+          MYSQL80_DB_HOST: localhost
+          MYSQL84_DB_HOST: localhost
+          MARIADB10_DB_HOST: localhost
+          MARIADB11_DB_HOST: localhost
+          MARIADB12_DB_HOST: localhost
           MYSQL57_DB_PORT: ${{ job.services.mysql57.ports['3306'] }}
           MYSQL80_DB_PORT: ${{ job.services.mysql80.ports['3306'] }}
           MYSQL84_DB_PORT: ${{ job.services.mysql84.ports['3306'] }}
