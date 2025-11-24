@@ -100,7 +100,7 @@ jobs:
         options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-start-period=10s --health-interval=10s --health-timeout=5s --health-retries=3
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
 
       - name: Setup PHP
         uses: shivammathur/setup-php@ec406be512d7077f68eed36e63f4d91bc006edc4 # v2.35.4
